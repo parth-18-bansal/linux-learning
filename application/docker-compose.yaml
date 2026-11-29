@@ -1,0 +1,46 @@
+# Run the whole app locally:  docker compose up --build
+# Service names (postgres, backend, frontend) match the k8s Service names,
+# so the same code and nginx.conf work in both places without changes.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: change-me-please
+      POSTGRES_DB: tododb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"          # optional: lets you connect from your machine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todo -d tododb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: todo-backend:1.0
+    environment:
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: change-me-please
+      POSTGRES_DB: tododb
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    ports:
+      - "8000:8000"          # FastAPI docs at http://localhost:8000/docs
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    image: todo-frontend:1.0
+    ports:
+      - "8080:80"            # app at http://localhost:8080
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
