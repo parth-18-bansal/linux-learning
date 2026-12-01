@@ -1,0 +1,11 @@
+1. Service in kubernetes get create in 3 layers
+   a. service object
+   b. endpointslice object
+   c. rules programmed on every node by agent(here cilium)
+
+2. Flow
+   a. First, apiserver pick a free IP from the range defined via flag: service-cluster-ip-range. And write the service object in etcd with choosen free ip.
+   b. After that, there is endpointslice controller that monitors the services and pods. So when it sees a new service then it collects the ip of all the ready pods that have same labels as service and creates a endpointslice object via apiserver
+   c. This controller will keep updated the endpoint slice object as a new pod come or old pod get deleted.
+   d. After that, cilium agent in every node will monitor the services and endpoint
+      slice object via apiserver and programs the eBPF maps accordingly attach it to the kernel.
