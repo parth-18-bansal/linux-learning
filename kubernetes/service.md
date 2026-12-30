@@ -1,9 +1,9 @@
 ## service
 
-1. Service in kubernetes get create in 3 layers
-   a. service object
-   b. endpointslice object
-   c. ebpf program and ebpf map programmed on every node by agent(here cilium)
+** Service in kubernetes get create in 3 layers **
+   - service object
+   - endpointslice object
+   - ebpf program and ebpf map programmed on every node by agent(here cilium)
 
 2. Flow
    a. First, apiserver pick a free IP from the range defined via flag: service-cluster-ip-range.
