@@ -11,11 +11,14 @@
 4. kubectl get clusterroles system:kubelet-api-admin -o yaml
 -> to see the configuration of the resource
 
-5. To check particular resource in all namespaces
--> kubectl get deployments -A
-
 6. information about any type of resource
 -> kubectl describe <resourcetype> <resourcename>
+
+**1. check resource**
+```bash
+kubectl get deployments -A
+kubectl get endpointslices
+```
 
 
 
