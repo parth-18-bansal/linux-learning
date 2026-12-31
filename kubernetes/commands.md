@@ -31,4 +31,6 @@ kubectl get --raw "/api/v1/nodes/<node-name>/proxy/stats/summary"
 ---
 ## Trouble-shooting
 **1. To see the logs of containers inside pod**
--> kubectl logs <pod-name> -c <container-name>
+```bash
+kubectl logs <pod-name> -c <container-name>
+```
