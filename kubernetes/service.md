@@ -34,3 +34,24 @@
      accordingly.
 
 **Note**: For understanding the how ip change works, we can refer the ebpf program: connect_block written in ebpf repo. 
+
+```bash
+etcdctl get /registry/services/specs/default/kubernetes --endpoints=http://127.0.0.1:2379 | strings
+kubectl get endpointslices -l kubernetes.io/service-name=web -o yaml
+kubectl -n kube-system exec ds/cilium -- cilium-dbg service list
+kubectl -n kube-system exec ds/cilium -- cilium-dbg bpf lb list
+kubectl -n kube-system exec ds/cilium -- cilium-dbg map list
+kubectl -n kube-system exec ds/cilium -- cilium-dbg bpf ct list global
+sudo bpftool prog show | grep "cil_sock4_connect"
+kubectl -n kube-system exec ds/cilium -- cilium-dbg monitor
+sudo bpftool net show
+sudo bpftool cgroup tree /run/cilium/cgroupv2
+sudo bpftool map show
+sudo bpftool map dump id 30
+```
+- `bpftool prog show` gives list of ebpf programs that are loaded on kernel
+- `bpftool net show` gives list of ebpf programs that are attached to linux networking hooks and interfaces.
+- `bpftool cgroup tree` ebpf programs attached to cgroups
+- `bpftool map show` give list of maps
+- `bpftool map dum` gives the content of the map
+- pinned map live in the bpf filesystem at /sys/fs/bpf/tc/globals/
