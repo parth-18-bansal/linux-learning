@@ -11,3 +11,10 @@ spec:
     - port: 5432
       targetPort: 5432
 ---
+apiVersion: apps/v1
+kind: Statefulset
+metadata:
+  name: postgres
+  namespace: todo-app
+spec:
+
